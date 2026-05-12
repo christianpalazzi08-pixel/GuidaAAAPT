@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0D0F14;color:#E8E6DF;font-family:'Syne',sans-serif;min-height:100vh;padding:24px 16px 40px;}
+  h1{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:#F5F3EC;margin-bottom:4px;}
+  .subtitle{font-size:13px;color:#6B6D76;margin-bottom:28px;}
+
+  .section{background:#161820;border:1px solid #2A2D36;border-radius:10px;margin-bottom:16px;overflow:hidden;}
+  .section-header{padding:14px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;border-bottom:1px solid transparent;transition:background .2s;}
+  .section-header:hover{background:#1E2029;}
+  .section-header.open{border-bottom-color:#2A2D36;}
+  .step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:#1A3A2A;color:#3DD68C;}
+  .section-title{font-size:14px;font-weight:600;flex:1;}
+  .chevron{font-size:12px;color:#6B6D76;transition:transform .2s;}
+  .section-header.open .chevron{transform:rotate(180deg);}
+  .section-body{padding:16px 18px;display:none;font-size:13px;line-height:1.7;color:#B0AEA6;}
+  .section-body.open{display:block;}
+
+  .code{background:#0D0F14;border:1px solid #2A2D36;border-left:3px solid #3DD68C;border-radius:6px;padding:12px 14px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;overflow-x:auto;white-space:pre;color:#9FFFD0;}
+  .comment{color:#4A6B5A;}
+
+  .note{background:#1E1C17;border:1px solid #3A3620;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:12px;color:#B8A96A;display:flex;gap:8px;align-items:flex-start;}
+  .note-icon{flex-shrink:0;}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:3px 3px 3px 0;}
+  .pill-green{background:#0D2B1E;color:#3DD68C;border:1px solid #1D5C3A;}
+  .pill-blue{background:#0D1B33;color:#5B9CF6;border:1px solid #1D3D7A;}
+  .pill-amber{background:#2B1E0D;color:#F0A84E;border:1px solid #5C3A1D;}
+  .pill-purple{background:#1E0D2B;color:#C084FC;border:1px solid #5C1D9A;}
+
+  strong{color:#E8E6DF;}
+  ul{padding-left:18px;}
+  ul li{margin-bottom:6px;}
+
+  /* Topology diagram */
+  .topo-wrap{background:#0D0F14;border:1px solid #2A2D36;border-radius:10px;padding:20px 16px;margin:10px 0;overflow-x:auto;}
+  .topo-svg{display:block;margin:0 auto;}
+
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;margin:0 2px;}
+  .badge-green{background:#1A3A2A;color:#3DD68C;}
+  .badge-blue{background:#1A2540;color:#5B9CF6;}
+  .badge-amber{background:#2B1E0D;color:#F0A84E;}
+</style>
+</head>
+<body>
+
+<h1>AAA con 2 Sottoreti — Packet Tracer</h1>
+<p class="subtitle">Topologia realistica · Router con fa0/0 e fa0/1</p>
+
+<!-- TOPOLOGIA -->
+<div class="section">
+  <div class="section-header open" onclick="toggle(this)">
+    <div class="step-num">1</div>
+    <div class="section-title">Topologia — Schema a 2 sottoreti</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body open">
+    <div class="topo-wrap">
+      <svg class="topo-svg" width="620" height="200" viewBox="0 0 620 200">
+        <!-- Rete 1 label -->
+        <rect x="10" y="10" width="200" height="140" rx="8" fill="#0D1F16" stroke="#1D5C3A" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="110" y="28" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" fill="#3DD68C" font-weight="600">192.168.1.0 / 24</text>
+
+        <!-- PC -->
+        <rect x="24" y="50" width="72" height="36" rx="6" fill="#1A3A2A"/>
+        <text x="60" y="64" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#3DD68C" font-weight="600">PC Client</text>
+        <text x="60" y="78" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#3DD68C">192.168.1.10</text>
+
+        <!-- Switch -->
+        <rect x="120" y="50" width="72" height="36" rx="6" fill="#2B1E0D"/>
+        <text x="156" y="64" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#F0A84E" font-weight="600">Switch</text>
+        <text x="156" y="78" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F0A84E">L2</text>
+
+        <!-- Wire PC-Switch -->
+        <line x1="96" y1="68" x2="120" y2="68" stroke="#3DD68C" stroke-width="1.5"/>
+
+        <!-- Router box -->
+        <rect x="236" y="40" width="148" height="100" rx="8" fill="#1A2540" stroke="#2A4A8A" stroke-width="1"/>
+        <text x="310" y="60" text-anchor="middle" font-family="'Syne',sans-serif" font-size="12" fill="#5B9CF6" font-weight="700">Router (NAS)</text>
+
+        <!-- fa0/0 -->
+        <rect x="248" y="70" width="56" height="28" rx="4" fill="#0D1B33"/>
+        <text x="276" y="81" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5B9CF6">fa0/0</text>
+        <text x="276" y="93" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8EB4F8">.1.1</text>
+
+        <!-- fa0/1 -->
+        <rect x="316" y="70" width="56" height="28" rx="4" fill="#0D1B33"/>
+        <text x="344" y="81" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5B9CF6">fa0/1</text>
+        <text x="344" y="93" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8EB4F8">.0.1</text>
+
+        <!-- Wire Switch-Router fa0/0 -->
+        <line x1="192" y1="68" x2="236" y2="80" stroke="#3DD68C" stroke-width="1.5"/>
+
+        <!-- Rete 2 label -->
+        <rect x="400" y="10" width="210" height="140" rx="8" fill="#1A0D2B" stroke="#5C1D9A" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="505" y="28" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" fill="#C084FC" font-weight="600">10.0.0.0 / 24</text>
+
+        <!-- Server AAA -->
+        <rect x="510" y="50" width="86" height="36" rx="6" fill="#2A1040"/>
+        <text x="553" y="64" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#C084FC" font-weight="600">Server AAA</text>
+        <text x="553" y="78" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#C084FC">10.0.0.100</text>
+
+        <!-- Wire Router fa0/1 - Server -->
+        <line x1="384" y1="84" x2="510" y2="68" stroke="#C084FC" stroke-width="1.5"/>
+
+        <!-- Default GW labels -->
+        <text x="60" y="108" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#4A6B5A">gw: 192.168.1.1</text>
+        <text x="553" y="108" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6B3A9A">gw: 10.0.0.1</text>
+
+        <!-- Legend -->
+        <line x1="30" y1="175" x2="60" y2="175" stroke="#3DD68C" stroke-width="1.5"/>
+        <text x="65" y="179" font-family="'Syne',sans-serif" font-size="11" fill="#6B6D76">Rete client</text>
+        <line x1="160" y1="175" x2="190" y2="175" stroke="#C084FC" stroke-width="1.5"/>
+        <text x="195" y="179" font-family="'Syne',sans-serif" font-size="11" fill="#6B6D76">Rete server</text>
+      </svg>
+    </div>
+    <ul>
+      <li><span class="badge badge-green">192.168.1.0/24</span> — rete client: PC + fa0/0 del router</li>
+      <li><span class="badge badge-blue">10.0.0.0/24</span> — rete server: Server AAA + fa0/1 del router</li>
+      <li>Il router fa da <strong>gateway</strong> tra le due reti e da <strong>NAS</strong> per AAA</li>
+    </ul>
+  </div>
+</div>
+
+<!-- INDIRIZZI IP -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="step-num">2</div>
+    <div class="section-title">Assegnare gli indirizzi IP</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <strong>PC Client</strong> — Desktop → IP Configuration:<br>
+    <div class="code">IP:      192.168.1.10
+Mask:    255.255.255.0
+Gateway: 192.168.1.1   <span class="comment">← fa0/0 del router</span></div>
+
+    <strong>Server AAA</strong> — Desktop → IP Configuration:<br>
+    <div class="code">IP:      10.0.0.100
+Mask:    255.255.255.0
+Gateway: 10.0.0.1      <span class="comment">← fa0/1 del router</span></div>
+
+    <strong>Router</strong> — CLI:<br>
+    <div class="code">Router(config)# interface fa0/0
+Router(config-if)# ip address 192.168.1.1 255.255.255.0
+Router(config-if)# no shutdown
+
+Router(config)# interface fa0/1
+Router(config-if)# ip address 10.0.0.1 255.255.255.0
+Router(config-if)# no shutdown</div>
+  </div>
+</div>
+
+<!-- SERVER RADIUS -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="step-num">3</div>
+    <div class="section-title">Configurare il Server RADIUS</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    Clicca sul server → <strong>Services</strong> → <strong>AAA</strong>:<br><br>
+    <span class="badge badge-amber">Network Configuration</span>
+    <div class="code">Client Name: Router-NAS
+Client IP:   10.0.0.1      <span class="comment">← fa0/1 del router!</span>
+Secret:      chiave-segreta
+Server Type: RADIUS</div>
+    <div class="note">
+      <span class="note-icon">⚠️</span>
+      <span>Il <strong>Client IP</strong> deve essere <code>10.0.0.1</code> (fa0/1), cioè l'interfaccia del router che si affaccia sulla rete del server — non fa0/0.</span>
+    </div>
+    <span class="badge badge-amber">User Setup</span>
+    <div class="code">Username: utente1
+Password: pass123</div>
+  </div>
+</div>
+
+<!-- AAA SUL ROUTER -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="step-num">4</div>
+    <div class="section-title">Configurare AAA sul Router</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="code">Router(config)# aaa new-model
+
+<span class="comment">! Punta al server sulla rete 10.0.0.0</span>
+Router(config)# radius-server host 10.0.0.100
+Router(config)# radius-server key chiave-segreta
+
+<span class="comment">! Lista autenticazione: prima RADIUS, poi utenti locali</span>
+Router(config)# aaa authentication login LISTA_AAA group radius local
+
+<span class="comment">! Accounting: registra inizio e fine sessione</span>
+Router(config)# aaa accounting exec ACCOUNT_AAA start-stop group radius
+
+<span class="comment">! Applica al VTY (telnet)</span>
+Router(config)# line vty 0 4
+Router(config-line)# login authentication LISTA_AAA
+Router(config-line)# accounting exec ACCOUNT_AAA
+Router(config-line)# end</div>
+  </div>
+</div>
+
+<!-- VERIFICA -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="step-num">5</div>
+    <div class="section-title">Verifica e test</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="section-body">
+    Prima di testare AAA, verifica che le due reti si vedano:<br>
+    <div class="code"><span class="comment">! Dal router, ping al server AAA</span>
+Router# ping 10.0.0.100
+
+<span class="comment">! Dal router, ping al client</span>
+Router# ping 192.168.1.10</div>
+
+    Se i ping funzionano, testa l'autenticazione dal PC:<br>
+    <div class="code"><span class="comment">! Dal PC, telnet al router</span>
+C:\> telnet 192.168.1.1
+
+<span class="comment">! Inserisci le credenziali quando richiesto</span>
+Username: utente1
+Password: pass123</div>
+
+    Controlla i log sul router:<br>
+    <div class="code">Router# show aaa sessions
+Router# show radius statistics</div>
+
+    <br>In <strong>Simulation Mode</strong> vedrai i pacchetti percorrere:<br><br>
+    <span class="pill pill-green">PC → Router</span>
+    <span class="pill pill-blue">Router → Server AAA (10.0.0.x)</span>
+    <span class="pill pill-blue">Server → Router</span>
+    <span class="pill pill-green">Router → PC</span>
+    <span class="pill pill-amber">Router → Server (Accounting)</span>
+  </div>
+</div>
+
+<script>
+function toggle(header){
+  const body=header.nextElementSibling;
+  const isOpen=header.classList.contains('open');
+  header.classList.toggle('open',!isOpen);
+  body.classList.toggle('open',!isOpen);
+}
+</script>
+</body>
+</html>
